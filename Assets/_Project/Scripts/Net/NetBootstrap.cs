@@ -40,7 +40,8 @@ namespace MutuallyAssured
         {
             Instance = this;
             Application.runInBackground = true; // two windows on one PC keep simulating
-            if (MapBuilder.Instance == null) new GameObject("Sunnyvale Circle").AddComponent<MapBuilder>();
+            // Search the scene, not MapBuilder.Instance: the scene's MapBuilder may not have run Awake yet.
+            if (FindAnyObjectByType<MapBuilder>() == null) new GameObject("Sunnyvale Circle").AddComponent<MapBuilder>();
             if (FindAnyObjectByType<Hud>() == null) gameObject.AddComponent<Hud>();
 #if MA_STEAM
             if (FindAnyObjectByType<SteamLobby>() == null) gameObject.AddComponent<SteamLobby>();
