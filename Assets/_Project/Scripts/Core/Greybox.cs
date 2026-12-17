@@ -42,7 +42,7 @@ namespace MutuallyAssured
             {
                 m.EnableKeyword("_EMISSION");
                 m.SetColor("_EmissionColor", c * emission);
-                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
             }
             Cache[key] = m;
             return m;

@@ -34,7 +34,7 @@ namespace MutuallyAssured.EditorTools
             Directory.CreateDirectory(ResourcesDir);
             AssetDatabase.Refresh();
 
-            if (GraphicsSettings.defaultRenderPipeline == null)
+            if (GraphicsSettings.currentRenderPipeline == null)
                 Debug.LogWarning("[Setup] No render pipeline asset is assigned. This project expects the Universal 3D (URP) template; see README. Falling back to the Built-in Standard shader for greybox.");
 
             CreateGreyboxMaterial();
@@ -93,7 +93,7 @@ namespace MutuallyAssured.EditorTools
         private static void CreateGreyboxMaterial()
         {
             string path = ResourcesDir + "/Greybox.mat";
-            bool urp = GraphicsSettings.defaultRenderPipeline != null;
+            bool urp = GraphicsSettings.currentRenderPipeline != null;
             Shader shader = Shader.Find(urp ? "Universal Render Pipeline/Lit" : "Standard");
             if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             Material existing = AssetDatabase.LoadAssetAtPath<Material>(path);
